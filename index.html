@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8edf2">
+  <title>Heart Rally · Pocket Arcade</title>
+  <meta name="description" content="Play a one-button poolside arcade game. Keep a heart in the air for six catches at sunset.">
+  <link rel="icon" href="assets/heart.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <div class="brand"><img src="assets/joystick.png" alt="">Pocket Arcade</div>
+      <nav aria-label="Game options">
+        <button type="button" id="sound" class="small-button" aria-pressed="true">
+          <span class="speaker" aria-hidden="true">◖<i>))</i></span><span id="soundLabel">Sound on</span>
+        </button>
+        <button type="button" id="help" class="small-button"><b class="question" aria-hidden="true">?</b>How to play</button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="mast">
+      <div class="title-wrap">
+        <div class="spark-pair left-deco" aria-hidden="true"><img src="assets/spark.png" alt=""><img src="assets/heart.png" alt=""></div>
+        <h1><img src="assets/heart-rally.png" alt="Heart Rally"></h1>
+        <div class="spark-pair right-deco" aria-hidden="true"><img src="assets/heart.png" alt=""><img src="assets/spark.png" alt=""></div>
+      </div>
+      <p>A poolside game of catch for two sweethearts.</p>
+    </div>
+    <section class="cabinet" aria-label="Heart Rally game">
+      <div class="hud">
+        <div class="hud-group">
+          <div class="stat lives-stat"><span class="hud-label">Lives</span><span id="lives" aria-label="3 lives"><i class="life"></i><i class="life"></i><i class="life"></i></span></div>
+          <span class="divider"></span>
+          <div class="stat"><span class="hud-label">Rally</span><strong id="rally">00</strong><span class="goal">/ 06</span></div>
+        </div>
+        <div class="hud-group"><div class="stat best-stat"><img src="assets/trophy.png" alt=""><span class="hud-label">Best</span><strong id="best">00</strong></div><button id="pause" type="button" disabled class="pause-btn" aria-label="Pause"><span aria-hidden="true"></span><span id="pauseLabel" class="sr-only">Pause</span></button></div>
+      </div>
+      <div id="arena" data-state="idle" data-left-x="30.75" data-left-y="64.375" data-right-x="68.75" data-right-y="64.375" role="group" aria-label="Violet and Rose play catch beside a rooftop pool at sunset">
+        <div class="scene">
+          <img class="panorama" src="assets/pool.png" alt="" draggable="false">
+          <img class="player" id="leftPlayer" src="assets/violet.png" alt="" draggable="false">
+          <img class="player" id="rightPlayer" src="assets/rose.png" alt="" draggable="false">
+          <img id="together" src="assets/together.png" alt="" draggable="false">
+          <img id="victory" src="assets/victory.png" alt="Violet and Rose share a quick victory kiss." draggable="false">
+          <img class="trail" src="assets/arc.png" alt="">
+          <div id="flight" aria-hidden="true"><img src="assets/heart.png" alt="" draggable="false"></div>
+        </div>
+        <div class="place"><span aria-hidden="true" class="sun"></span>Sunset Pool</div>
+        <div class="state-flag flag-paused">Paused</div>
+        <div class="state-flag flag-won">Sweet victory!</div>
+        <div class="state-flag flag-over">Game over</div>
+      </div>
+      <div class="control-deck">
+        <div class="timing">
+          <div class="rail-head"><h2>Catch meter</h2><span id="timeHint">Aim for mint</span></div>
+          <div class="rail" aria-hidden="true"><div class="target"></div><i id="timingMarker"></i></div>
+        </div>
+        <button type="button" id="primary"><span class="play-icon" aria-hidden="true"></span><span id="actionLabel">Start rally</span></button>
+      </div>
+    </section>
+    <div class="under">
+      <p class="hint"><kbd>Space</kbd><span class="desktop-hint"> or </span><span class="tap-hint">tap</span> to play</p>
+      <p id="stageNote" aria-live="polite">Land six catches to win.</p>
+    </div>
+  </main>
+  <dialog id="rules" aria-labelledby="help-title">
+    <img class="rules-icon" src="assets/heart.png" alt="">
+    <h2 id="help-title">How to play</h2>
+    <ol>
+      <li>Start a rally to toss the heart across the pool.</li>
+      <li>When the marker reaches the striped mint zone, press <kbd>Space</kbd> or tap <strong>Catch</strong> to send the heart back.</li>
+      <li>Land six catches for a victory kiss. Each missed catch costs one of your three lives.</li>
+    </ol>
+    <button type="button" id="closeRules">Got it</button>
+  </dialog>
+</body>
+</html>
